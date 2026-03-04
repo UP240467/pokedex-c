@@ -1,12 +1,12 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
 export default function Index() {
+  const [results, setResult] = useState<any[]>([]);
   useEffect(() => {
     console.log("Entre en pantalla");
     getPokemons();
   }, []);
-
   const getPokemons = async () => {
     try {
       const URL = "https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0";
@@ -15,18 +15,20 @@ export default function Index() {
       });
 
       if (response.ok) {
-        console.log("Request ok");
+        const data = await response.json();
+        setResult(data.results);
       } else {
         console.log("Bard Request");
       }
     } catch (error) {
-      console.log("Ocurrió un error");
+      console.log("Ocurrio un error");
     }
   };
-
   return (
     <View>
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+      {results.map((item) => {
+        return <Text key={item.nam}> {item.name} </Text>;
+      })}
     </View>
   );
 }
