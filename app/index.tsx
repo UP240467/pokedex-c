@@ -1,13 +1,16 @@
+import PokemonCard from "@/components/PokemonCards";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 export default function Index() {
-  const [results, setResult] = useState<any[]>([]);
+  const [result, setResult] = useState<any[]>([]);
+
   useEffect(() => {
     console.log("Entre en pantalla");
-    getPokemons();
+    getPokemon();
   }, []);
-  const getPokemons = async () => {
+
+  const getPokemon = async () => {
     try {
       const URL = "https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0";
       const response = await fetch(URL, {
@@ -18,16 +21,17 @@ export default function Index() {
         const data = await response.json();
         setResult(data.results);
       } else {
-        console.log("Bard Request");
+        console.log("bard request");
       }
     } catch (error) {
-      console.log("Ocurrio un error");
+      console.log("error en la consulta");
     }
   };
+
   return (
     <View>
-      {results.map((item) => {
-        return <Text key={item.nam}> {item.name} </Text>;
+      {result.map((item) => {
+        return <PokemonCard key={item.name} name={item.name} url={item.url} />;
       })}
     </View>
   );
